@@ -1,16 +1,60 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#121b2b" />
-    <meta name="description" content="Agent Office: a local 3D mission control for Codex coding agents." />
-    <title>Agent Office · 3D Mission Control</title>
-    <script type="module" crossorigin src="./assets/index-DeMeHnsb.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bnhyqoc-.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D 虚拟办公室 · Codex AI Company</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    background: radial-gradient(1200px 600px at 50% -10%, #1b2740 0%, #0b0f16 60%, #070a0f 100%);
+    color: #e6edf7; font: 15px/1.7 "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  }
+  .card { width: min(680px, 92vw); padding: 36px 34px; border-radius: 18px;
+    background: rgba(18,24,34,.86); border: 1px solid #26313f;
+    box-shadow: 0 24px 70px rgba(0,0,0,.55); }
+  h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: .5px; }
+  .sub { color: #8fa0b6; font-size: 14px; margin-bottom: 22px; }
+  .notice { border-left: 3px solid #ffb454; background: rgba(255,180,84,.08);
+    padding: 12px 14px; border-radius: 8px; color: #ffd6a0; font-size: 14px; margin-bottom: 22px; }
+  a.big { display: block; text-align: center; text-decoration: none; font-weight: 700; font-size: 16px;
+    padding: 14px 18px; border-radius: 12px; color: #0a0f16;
+    background: linear-gradient(135deg, #7aa2ff, #5d8bff); margin-bottom: 12px; }
+  a.big:hover { filter: brightness(1.08); }
+  code { background: #0d131b; border: 1px solid #22303f; padding: 2px 6px; border-radius: 6px;
+    font-family: Consolas, monospace; font-size: 13px; color: #9fd0ff; }
+  ol { margin: 10px 0 0; padding-left: 20px; color: #c3cede; font-size: 14px; }
+  li { margin: 6px 0; }
+  .foot { margin-top: 22px; color: #6f7f93; font-size: 12.5px; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <h1>3D 虚拟办公室</h1>
+    <p class="sub">Codex AI Company · 全员实时工位视图</p>
+
+    <div class="notice">
+      这个页面托管在 GitHub Pages 上，是<strong>公网静态地址</strong>，
+      无法读取你电脑里的员工与任务数据（那些数据只在 <code>127.0.0.1</code> 上）。
+      为避免给你看演示假数据，这里不再放置“4 个示例员工”的演示版。
+    </div>
+
+    <a class="big" href="http://127.0.0.1:4300/" target="_blank" rel="noopener">
+      打开本机 3D 办公室 → http://127.0.0.1:4300/
+    </a>
+
+    <p class="sub" style="margin:18px 0 6px">如果打不开，请先在本机启动服务：</p>
+    <ol>
+      <li>打开 PowerShell，进入 <code>D:\Codex-AI-Company</code></li>
+      <li>运行 <code>node scripts\launch.mjs</code></li>
+      <li>浏览器访问 <code>http://127.0.0.1:4300/</code>，右上角切到「现场模式」</li>
+    </ol>
+
+    <p class="foot">
+      本机版会显示全部在册员工（当前 33 人）的真实工位与状态，数据来自公司 SQLite。
+    </p>
+  </main>
+</body>
 </html>
