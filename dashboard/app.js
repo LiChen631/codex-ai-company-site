@@ -1680,18 +1680,18 @@ async function route() {
         h(
           'div',
           { class: 'panel-body' },
-          h('h2', { class: 'section-title' }, '数据读取失败'),
-          h('p', { class: 'page-intro', style: { marginTop: '6px' } }, error.message),
-          h(
-            'button',
-            {
-              type: 'button',
-              class: 'btn btn-primary',
-              style: { marginTop: '12px' },
-              onclick: route
-            },
-            '重试'
-          )
+          h('h2', { class: 'section-title' }, '这是公网静态外壳，读不到本机数据'),
+          h('p', { class: 'page-intro', style: { marginTop: '6px' } },
+            '本页面托管在 GitHub Pages 上，而实时数据在你自己电脑的本地服务里（只监听 127.0.0.1）。' +
+            '公网页面无法直接访问本机服务，所以这里显示为空。'),
+          h('p', { class: 'page-intro', style: { marginTop: '6px', opacity: '.7' } },
+            '错误详情：' + (error && error.message ? error.message : '未知')),
+          h('div', { style: { marginTop: '14px', display: 'flex', gap: '10px', flexWrap: 'wrap' } },
+            h('a', { class: 'btn btn-primary', href: 'http://127.0.0.1:4311/', target: '_blank', rel: 'noopener' },
+              '打开本机实时仪表盘'),
+            h('button', { type: 'button', class: 'btn', onclick: route }, '重试')),
+          h('p', { class: 'section-note', style: { marginTop: '14px' } },
+            '本机启动命令：node scripts/launch.mjs')
         )
       )
     );
