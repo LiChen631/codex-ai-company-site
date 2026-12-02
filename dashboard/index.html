@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080a10">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' http://127.0.0.1:4311 http://localhost:4311; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Codex AI Company · 管理仪表盘</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230c0f17%27/%3E%3Cpath d=%27M16 8l7 4v8l-7 4-7-4v-8z%27 fill=%27none%27 stroke=%27%238b82ff%27 stroke-width=%272%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%272.5%27 fill=%27%2363d8e6%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    .pages-notice {
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      z-index: 9999;
+      max-width: min(520px, calc(100vw - 32px));
+      padding: 9px 13px;
+      border: 1px solid #7a5f1c;
+      border-radius: 9px;
+      background: rgba(42, 33, 16, .94);
+      color: #f1d58a;
+      font: 12px/1.5 "Segoe UI", "Microsoft YaHei", sans-serif;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+      pointer-events: none;
+    }
+    .pages-notice strong { color: #ffe7a3; }
+  </style>
+</head>
+<body>
+  <div class="pages-notice" role="note" title="GitHub Pages 只托管前端。实时数据来自本机 127.0.0.1:4311 服务；该服务只接受同源请求，所以公开域名下仪表盘会显示离线。3D 办公室为演示模式。">
+    <strong>GitHub Pages 静态版</strong> · 实时数据需本机 4311 服务（仅同源）
+  </div>
+
+  <a class="skip-link" href="#view">跳到主要内容</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="全局导航">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="16" cy="16" r="3.2"></circle>
+            <circle cx="6" cy="8" r="2.2"></circle>
+            <circle cx="26" cy="8" r="2.2"></circle>
+            <circle cx="7" cy="25" r="2.2"></circle>
+            <circle cx="25" cy="25" r="2.2"></circle>
+            <path d="M8 9.5l5.2 4.2M24 9.5l-5.2 4.2M8.7 23.5l4.9-4.3M23.3 23.5l-4.9-4.3"></path>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">Codex AI Company</span>
+          <span class="brand-sub">CONTROL CENTER</span>
+        </span>
+      </div>
+
+      <div class="nav-label">工作台</div>
+      <nav class="nav" aria-label="管理页面">
+        <a class="nav-link" href="#/overview" data-route="overview">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="5" height="5" rx="1"></rect><rect x="12" y="3" width="5" height="5" rx="1"></rect><rect x="3" y="12" width="5" height="5" rx="1"></rect><rect x="12" y="12" width="5" height="5" rx="1"></rect></svg>
+          <span>公司总览</span>
+        </a>
+        <a class="nav-link" href="#/tasks" data-route="tasks">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4h10M5 10h10M5 16h10"></path><circle cx="2.5" cy="4" r=".8"></circle><circle cx="2.5" cy="10" r=".8"></circle><circle cx="2.5" cy="16" r=".8"></circle></svg>
+          <span>任务中心</span>
+        </a>
+        <a class="nav-link" href="#/agents" data-route="agents">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6.5" r="3"></circle><path d="M4 17c.7-3.2 3-5 6-5s5.3 1.8 6 5"></path></svg>
+          <span>员工</span>
+        </a>
+        <a class="nav-link" href="#/departments" data-route="departments">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17V9M8 17V4M13 17v-6M18 17V7"></path><path d="M2 17h17"></path></svg>
+          <span>部门绩效</span>
+        </a>
+        <a class="nav-link" href="#/messages" data-route="messages">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h14v9H9l-4 3v-3H3z"></path><path d="M6.5 8h7M6.5 10.5h4.5"></path></svg>
+          <span>消息与审批</span>
+        </a>
+        <a class="nav-link" href="#/meetings" data-route="meetings">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3.5h9a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3H8l-4 3z"></path><path d="M7 7h6M7 10h4"></path></svg>
+          <span>会议</span>
+        </a>
+        <a class="nav-link" href="#/experts" data-route="experts">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="M2.5 10h15M10 2.5c2.5 2.6 2.5 12.4 0 15M10 2.5c-2.5 2.6-2.5 12.4 0 15"></path></svg>
+          <span>外部专家</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <span class="local-dot" aria-hidden="true"></span>
+        <span class="local-copy">
+          <span>LOCAL ONLY · 127.0.0.1</span>
+          <span id="serviceMeta">服务连接中</span>
+        </span>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="title-stack">
+          <span class="page-kicker" id="pageKicker">OPERATIONS</span>
+          <h1 id="pageTitle">公司总览</h1>
+          <p id="pageSubtitle">全员运行态势与关键指标</p>
+        </div>
+        <div class="top-actions">
+          <span class="connection is-connecting" id="connectionStatus" role="status" aria-live="polite">
+            <span class="connection-dot" aria-hidden="true"></span>
+            <span id="connectionText">连接中</span>
+          </span>
+          <span class="pause-badge" id="pauseBadge" hidden>已暂停</span>
+          <button class="btn btn-ghost" id="resumeBtn" type="button">恢复</button>
+          <button class="btn btn-danger" id="stopAllBtn" type="button">
+            <span class="stop-glyph" aria-hidden="true"></span>
+            STOP ALL AGENTS
+          </button>
+        </div>
+      </header>
+
+      <main id="view" tabindex="-1" aria-live="polite"></main>
+    </div>
+  </div>
+
+  <dialog class="drawer" id="drawer" aria-labelledby="drawerTitle">
+    <div class="drawer-inner">
+      <header class="drawer-head">
+        <div>
+          <span class="drawer-kicker">DETAIL VIEW</span>
+          <h2 id="drawerTitle">详情</h2>
+        </div>
+        <button class="icon-btn" id="drawerClose" type="button" aria-label="关闭详情">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"></path></svg>
+        </button>
+      </header>
+      <div class="drawer-body" id="drawerBody"></div>
+    </div>
+  </dialog>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <p class="noscript">此仪表盘需要启用 JavaScript。</p>
+  </noscript>
+
+  <script src="../config.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
+
